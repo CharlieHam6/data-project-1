@@ -1,6 +1,6 @@
 [project]
 name = "penguin-etl"
-version = "0.1.0"
+version = "0.1.1"
 description = "Data Project 1: containerized ETL pipeline for the Palmer Penguins dataset"
 readme = "README.md"
 authors = [

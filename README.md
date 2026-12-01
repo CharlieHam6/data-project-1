@@ -62,7 +62,7 @@ A prebuilt image (for both `linux/amd64` and `linux/arm64`) is published as
 [`ghcr.io/charlieham6/penguin-etl`](https://github.com/CharlieHam6/data-project-1/pkgs/container/penguin-etl):
 
 ```bash
-docker run --rm --user "$(id -u):$(id -g)" -v "$(pwd)/output:/app/output" ghcr.io/charlieham6/penguin-etl:0.1.0
+docker run --rm --user "$(id -u):$(id -g)" -v "$(pwd)/output:/app/output" ghcr.io/charlieham6/penguin-etl:0.1.1
 ```
 
 ## Configuration

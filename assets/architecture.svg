@@ -9,7 +9,7 @@
 
   <!-- Container boundary -->
   <rect x="20" y="40" width="780" height="320" rx="12" fill="#eef4fb" stroke="#4b6584" stroke-width="2" stroke-dasharray="8 6"/>
-  <text x="410" y="66" text-anchor="middle" font-size="15" font-weight="bold">Docker container · ghcr.io/charlieham6/penguin-etl:0.1.0</text>
+  <text x="410" y="66" text-anchor="middle" font-size="15" font-weight="bold">Docker container · ghcr.io/charlieham6/penguin-etl:0.1.1</text>
   <text x="410" y="86" text-anchor="middle" font-size="12" fill="#4b5563">python -m penguin_etl.pipeline --input data/penguins.csv --output-dir output</text>
 
   <!-- Sample input -->
