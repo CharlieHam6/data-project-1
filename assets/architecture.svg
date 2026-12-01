@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 480" width="1180" height="480" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2937">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1180" height="480" fill="#ffffff"/>
+
+  <!-- Container boundary -->
+  <rect x="20" y="40" width="780" height="320" rx="12" fill="#eef4fb" stroke="#4b6584" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="410" y="66" text-anchor="middle" font-size="15" font-weight="bold">Docker container · ghcr.io/charlieham6/penguin-etl:0.1.0</text>
+  <text x="410" y="86" text-anchor="middle" font-size="12" fill="#4b5563">python -m penguin_etl.pipeline --input data/penguins.csv --output-dir output</text>
+
+  <!-- Sample input -->
+  <rect x="40" y="120" width="140" height="160" rx="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="110" y="145" text-anchor="middle" font-size="14" font-weight="bold">Sample input</text>
+  <text x="110" y="172" text-anchor="middle">data/penguins.csv</text>
+  <text x="110" y="192" text-anchor="middle">CSV, 344 rows,</text>
+  <text x="110" y="208" text-anchor="middle">8 columns</text>
+  <text x="110" y="236" text-anchor="middle" fill="#4b5563">copied into the</text>
+  <text x="110" y="252" text-anchor="middle" fill="#4b5563">image at build</text>
+
+  <!-- Extract -->
+  <rect x="230" y="120" width="150" height="160" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="305" y="145" text-anchor="middle" font-size="14" font-weight="bold">Extract</text>
+  <text x="305" y="168" text-anchor="middle" font-family="Menlo, monospace" font-size="11">extract()</text>
+  <text x="305" y="194" text-anchor="middle">read CSV</text>
+  <text x="305" y="212" text-anchor="middle">"NA" → missing</text>
+  <text x="305" y="230" text-anchor="middle">check the 8</text>
+  <text x="305" y="246" text-anchor="middle">required columns</text>
+
+  <!-- Transform -->
+  <rect x="430" y="110" width="170" height="180" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="515" y="135" text-anchor="middle" font-size="14" font-weight="bold">Transform</text>
+  <text x="515" y="158" text-anchor="middle" font-family="Menlo, monospace" font-size="11">clean()</text>
+  <text x="515" y="176" text-anchor="middle">body mass → number</text>
+  <text x="515" y="192" text-anchor="middle">reject rows w/o mass</text>
+  <text x="515" y="208" text-anchor="middle">sex missing → "unknown"</text>
+  <text x="515" y="224" text-anchor="middle">add body_mass_kg</text>
+  <text x="515" y="248" text-anchor="middle" font-family="Menlo, monospace" font-size="11">summarize()</text>
+  <text x="515" y="266" text-anchor="middle">count + mean kg by</text>
+  <text x="515" y="282" text-anchor="middle">species and island</text>
+
+  <!-- Load -->
+  <rect x="650" y="120" width="130" height="160" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <text x="715" y="145" text-anchor="middle" font-size="14" font-weight="bold">Load</text>
+  <text x="715" y="172" text-anchor="middle" font-family="Menlo, monospace" font-size="11">load_csv()</text>
+  <text x="715" y="192" text-anchor="middle" font-family="Menlo, monospace" font-size="11">write_metrics()</text>
+  <text x="715" y="212" text-anchor="middle" font-family="Menlo, monospace" font-size="11">load_mongodb()</text>
+  <text x="715" y="232" text-anchor="middle" fill="#4b5563">(Mongo only when</text>
+  <text x="715" y="248" text-anchor="middle" fill="#4b5563">.env is supplied)</text>
+
+  <!-- Arrows inside the container -->
+  <line x1="180" y1="200" x2="228" y2="200" stroke="#374151" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="205" y="192" text-anchor="middle" font-size="11" fill="#374151">CSV</text>
+
+  <line x1="380" y1="200" x2="428" y2="200" stroke="#374151" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="405" y="183" text-anchor="middle" font-size="11" fill="#374151">raw</text>
+  <text x="405" y="194" text-anchor="middle" font-size="11" fill="#374151">rows</text>
+
+  <line x1="600" y1="200" x2="648" y2="200" stroke="#374151" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="625" y="183" text-anchor="middle" font-size="11" fill="#374151">summary</text>
+  <text x="625" y="194" text-anchor="middle" font-size="11" fill="#374151">5 rows</text>
+
+  <!-- Host output folder -->
+  <rect x="870" y="70" width="290" height="140" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <text x="1015" y="96" text-anchor="middle" font-size="14" font-weight="bold">Host folder ./output/</text>
+  <text x="1015" y="116" text-anchor="middle" fill="#4b5563">bind-mounted at /app/output (-v)</text>
+  <text x="1015" y="142" text-anchor="middle" font-family="Menlo, monospace" font-size="11">penguin_summary.csv</text>
+  <text x="1015" y="160" text-anchor="middle" font-family="Menlo, monospace" font-size="11">run_metrics.json</text>
+  <text x="1015" y="188" text-anchor="middle" font-weight="bold" fill="#15803d">persists after the container exits</text>
+
+  <!-- MongoDB Atlas -->
+  <rect x="870" y="250" width="290" height="110" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+  <text x="1015" y="276" text-anchor="middle" font-size="14" font-weight="bold">MongoDB Atlas (cloud, optional)</text>
+  <text x="1015" y="298" text-anchor="middle">database penguins</text>
+  <text x="1015" y="316" text-anchor="middle">collection summary</text>
+  <text x="1015" y="340" text-anchor="middle" fill="#4b5563">replaced on every run; persists</text>
+
+  <!-- Arrows out of the container -->
+  <path d="M780,170 L825,170 L825,140 L868,140" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="826" y="128" text-anchor="middle" font-size="11" fill="#374151">CSV + JSON</text>
+
+  <path d="M780,240 L825,240 L825,305 L868,305" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="847" y="298" text-anchor="middle" font-size="11" fill="#374151">5 docs</text>
+  <text x="847" y="320" text-anchor="middle" font-size="11" fill="#374151">pymongo</text>
+
+  <!-- .env on host -->
+  <rect x="640" y="400" width="150" height="56" rx="8" fill="#ffffff" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="715" y="423" text-anchor="middle" font-weight="bold">.env on host</text>
+  <text x="715" y="442" text-anchor="middle" fill="#4b5563">MONGODB_ATLAS_*</text>
+  <line x1="715" y1="400" x2="715" y2="282" stroke="#374151" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="722" y="384" font-size="11" fill="#374151">--env-file (credentials)</text>
+
+  <!-- Legend -->
+  <rect x="40" y="410" width="34" height="18" rx="4" fill="#eef4fb" stroke="#4b6584" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="82" y="423">runs inside the container</text>
+  <rect x="270" y="410" width="34" height="18" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="2"/>
+  <text x="312" y="423">host disk</text>
+  <rect x="400" y="410" width="34" height="18" rx="4" fill="#fff7ed" stroke="#c2410c" stroke-width="2"/>
+  <text x="442" y="423">external service</text>
+</svg>
